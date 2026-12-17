@@ -49,9 +49,6 @@ ENV WRANGLER_SEND_METRICS=false \
     DEFAULT_NUM_CTX=${DEFAULT_NUM_CTX} \
     RUNNING_IN_DOCKER=true
 
-# Note: API keys should be provided at runtime via docker run -e or docker-compose
-# Example: docker run -e OPENAI_API_KEY=your_key_here ...
-
 # Install curl for healthchecks and verify the CA bundle for outbound HTTPS
 RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates \
   && update-ca-certificates \
@@ -84,8 +81,8 @@ ENV VITE_LOG_LEVEL=${VITE_LOG_LEVEL} \
     DEFAULT_NUM_CTX=${DEFAULT_NUM_CTX} \
     RUNNING_IN_DOCKER=true
 
-# Note: API keys should be provided at runtime via docker run -e or docker-compose
-# Example: docker run -e OPENAI_API_KEY=your_key_here ...
-
 RUN mkdir -p /app/run
 CMD ["pnpm", "run", "dev", "--host"]
+
+# Default stage for hosts that build without --target
+FROM bolt-ai-production AS final
