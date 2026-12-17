@@ -272,3 +272,4 @@ function chrome129IssuePlugin() {
     },
   };
 }
+    preview: { allowedHosts: true },
