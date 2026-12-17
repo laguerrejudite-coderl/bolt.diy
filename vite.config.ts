@@ -21,6 +21,7 @@ dotenv.config({ path: ['.env.local', '.env'], quiet: true });
 
 export default defineConfig((config) => {
   return {
+        preview: { allowedHosts: true },
     define: {
       'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV),
 
