@@ -30,7 +30,7 @@ export default class HuggingFaceProvider extends BaseProvider {
     }
 
     const openai = createOpenAI({
-      baseURL: 'https://api-inference.huggingface.co/v1/',
+      baseURL: 'https://router.huggingface.co/v1/',
       apiKey,
     });
 
