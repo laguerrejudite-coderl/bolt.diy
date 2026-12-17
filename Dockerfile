@@ -36,7 +36,7 @@ FROM build AS bolt-ai-production
 WORKDIR /app
 
 ENV NODE_ENV=production
-ENV PORT=5173
+ENV PORT=3000
 ENV HOST=0.0.0.0
 
 # Non-sensitive build arguments
@@ -59,14 +59,14 @@ RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certifi
 RUN mkdir -p /root/.config/.wrangler && \
     echo '{"enabled":false}' > /root/.config/.wrangler/metrics.json
 
-EXPOSE 5173
+EXPOSE 3000
 
 # Healthcheck for deployment platforms
 HEALTHCHECK --interval=10s --timeout=3s --start-period=5s --retries=5 \
-  CMD curl -fsS http://localhost:5173/ || exit 1
+  CMD curl -fsS http://localhost:3000/ || exit 1
 
 # Start the built app with Vite's Cloudflare preview server
-CMD ["pnpm", "run", "dockerstart"]
+CMD ["pnpm", "exec", "vite", "preview", "--host", "0.0.0.0", "--port", "3000", "--strictPort"]
 
 
 # ---- development stage ----
